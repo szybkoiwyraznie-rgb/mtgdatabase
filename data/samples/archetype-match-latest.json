@@ -1,10 +1,10 @@
 {
  "audit": "/home/user/mtgdatabase/data/samples/audio-audit-latest.json",
- "checked": 303,
+ "checked": 313,
  "by_verdict": {
   "nie trafiony": 11,
   "prawdopodobnie": 62,
-  "trafiony": 230
+  "trafiony": 240
  },
  "results": [
   {
@@ -3238,6 +3238,96 @@
    "title": "Kozilek's Translator",
    "archetype": "arcane_choir",
    "archetype_label": "chór / zaświatowy śpiew bez słów",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "676",
+   "title": "Tormenting Voice",
+   "archetype": "undead_groan",
+   "archetype_label": "jęk / pomruk nieumarłego",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "677",
+   "title": "Seven Dwarves",
+   "archetype": "anvil_strike",
+   "archetype_label": "uderzenie młota w kowadło",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "678",
+   "title": "Keldon Halberdier",
+   "archetype": "volcanic_eruption",
+   "archetype_label": "wybuch wulkanu / lawy",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "679",
+   "title": "Jeskai Banner",
+   "archetype": "wind_gust",
+   "archetype_label": "podmuch wiatru",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "680",
+   "title": "Gravpack Monoist",
+   "archetype": "robot_servo",
+   "archetype_label": "serwo i mechanizm robota",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "681",
+   "title": "Riverguard's Reflexes",
+   "archetype": "water_splash",
+   "archetype_label": "plusk / uderzenie w wodę",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "682",
+   "title": "Flames of the Firebrand",
+   "archetype": "war_machine",
+   "archetype_label": "silnik i mechanizm wojennej machiny",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "683",
+   "title": "Fugitive Wizard",
+   "archetype": "heavy_footsteps",
+   "archetype_label": "ciężkie kroki / kopyta",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "684",
+   "title": "Pinecone Strike",
+   "archetype": "heavy_impact",
+   "archetype_label": "potężne uderzenie / upadek ciała",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "685",
+   "title": "Taigam's Scheming",
+   "archetype": "fire_crackle",
+   "archetype_label": "trzask ognia / żaru",
    "score": 0,
    "verdict": "trafiony",
    "violations": []

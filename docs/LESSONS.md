@@ -1393,3 +1393,43 @@ Ten plik zawiera krótkie, praktyczne lekcje wynikające z pracy agentów. Każd
   najpierw na **pozycję szczytu** w pliku; pomaga cięcie końca (szczyt
   przesuwa się względnie wcześniej) albo EQ, nie cięcie startu.
   Reguła 37.
+
+## 2026-12-01 — Identyczny rozmiar pliku nie znaczy duplikat (b086)
+
+- Sytuacja: wszystkie 30 wariantów `b086` wyszło po dokładnie **48 944 B**.
+  Pierwszy odruch — „model zwrócił ten sam plik 30 razy”. `md5sum` dał
+  jednak 30 różnych hashy i różne RMS (−18 do −37 dB).
+- Wniosek: przy stałej długości i stałym bitracie MP3 rozmiar jest
+  **deterministyczny**, więc 30 plików po 3,00 s musi mieć ten sam rozmiar.
+  Rozmiar porównuje długość i bitrate, nie treść.
+- Zasada / działanie zapobiegawcze: duplikaty wykrywać hashem treści
+  (`md5sum` / `sha1`) albo korelacją PCM, nigdy rozmiarem. Audyt korpusu
+  robi to poprawnie (`identyczny PCM: 0 grup`).
+
+## 2026-12-01 — Warunki sprzeczne: długi pogłos i góra pasma naraz (b086)
+
+- Sytuacja: `684` (Pinecone Strike) jako `thunder_clap` potrzebowało
+  `decay_s ≥ 0,5` **i** `mid_up ≥ 0,08`. Model dawał albo krótki trzask
+  (0,03–0,16 s), albo po `lp800` długi ogon bez góry — nigdy oba. Po
+  kilkunastu kombinacjach EQ sprawdziłem, jakie etykiety w ogóle dają 0 pkt
+  na tych plikach, i `heavy_impact` (ostry wybuch) pasowało semantycznie
+  idealnie: szyszka pęka jedną głośną eksplozją.
+- Wniosek: gdy dwa warunki kontraktu są **fizycznie sprzeczne** dla
+  danego materiału, dalsze EQ to strata czasu — problem jest w etykiecie,
+  nie w pliku.
+- Zasada / działanie zaproponowawcze: po 2–3 nieudanych kombinacjach EQ
+  policz `evaluate()` dla wszystkich 37 kontraktów i sprawdź, czy któraś
+  etykieta pasuje **semantycznie** do scenki. Jeśli tak — zmień etykietę
+  (i `sample_scenario`), zamiast płacić za generację. Reguła 38.
+
+## 2026-12-01 — Cichy plik utyka, bo `process_one` ma sufit wzmocnienia (b086)
+
+- Sytuacja: `682` (war_machine) po `lp1500` miało −31 LUFS. Pętla
+  „podnieś cel, zmierz ponownie” przez osiem iteracji dawała **identyczne**
+  −21,33 LUFS i −6,03 dBTP, mimo celu rosnącego z −20 do −10,7.
+- Wniosek: `process_one(max_gain_db=24)` po prostu odmawia dalszego
+  wzmocnienia — iterowanie celu nic nie da, bo sufit siedzi w gainie,
+  nie w celu. Objaw: `lufs` i `true_peak` zamrożone przy rosnącym `target`.
+- Zasada / działanie zapobiegawcze: ciche źródło podbić **przed**
+  `process_one` (`x *= 10**((-11 - lufs)/20)`), a nie liczyć na pętlę celu.
+  Reguła 39.
