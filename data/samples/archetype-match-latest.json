@@ -1,10 +1,10 @@
 {
  "audit": "/home/user/mtgdatabase/data/samples/audio-audit-latest.json",
- "checked": 313,
+ "checked": 324,
  "by_verdict": {
   "nie trafiony": 11,
   "prawdopodobnie": 62,
-  "trafiony": 240
+  "trafiony": 251
  },
  "results": [
   {
@@ -3328,6 +3328,105 @@
    "title": "Taigam's Scheming",
    "archetype": "fire_crackle",
    "archetype_label": "trzask ognia / żaru",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "686",
+   "title": "Dawnhand Eulogist",
+   "archetype": "temple_bell",
+   "archetype_label": "dzwon / dzwonek / gong",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "687",
+   "title": "Drowner of Truth",
+   "archetype": "heavy_impact",
+   "archetype_label": "potężne uderzenie / upadek ciała",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "688",
+   "title": "Drowned Jungle",
+   "archetype": "water_splash",
+   "archetype_label": "plusk / uderzenie w wodę",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "689",
+   "title": "Ogre Geargrabber",
+   "archetype": "earth_rumble",
+   "archetype_label": "grzmot ziemi / osuwisko skalne",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "690",
+   "title": "Skeletal Kathari",
+   "archetype": "creature_cackle",
+   "archetype_label": "chichot / pokrzykiwanie stworzenia",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "691",
+   "title": "Bone Splinters",
+   "archetype": "bone_snap",
+   "archetype_label": "trzask kości / łamanie",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "692",
+   "title": "Oscorp Research Team",
+   "archetype": "steam_hiss",
+   "archetype_label": "syk pary / gazu",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "693",
+   "title": "Retrofitted Transmogrant",
+   "archetype": "anvil_strike",
+   "archetype_label": "uderzenie młota w kowadło",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "694",
+   "title": "Aim for the Head",
+   "archetype": "arrow_flight",
+   "archetype_label": "strzała / świst pocisku",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "695",
+   "title": "Time Wipe",
+   "archetype": "magic_shimmer",
+   "archetype_label": "magiczne migotanie / aureola",
+   "score": 0,
+   "verdict": "trafiony",
+   "violations": []
+  },
+  {
+   "id": "696",
+   "title": "Harvesttide Sentry",
+   "archetype": "folk_music",
+   "archetype_label": "muzyka ludowa / taneczna",
    "score": 0,
    "verdict": "trafiony",
    "violations": []

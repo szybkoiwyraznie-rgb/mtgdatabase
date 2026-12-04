@@ -1433,3 +1433,34 @@ Ten plik zawiera krótkie, praktyczne lekcje wynikające z pracy agentów. Każd
 - Zasada / działanie zapobiegawcze: ciche źródło podbić **przed**
   `process_one` (`x *= 10**((-11 - lufs)/20)`), a nie liczyć na pętlę celu.
   Reguła 39.
+
+## 2026-12-01 — Krótki pogłos: `decay_s` to nie barwa (b087)
+
+- Sytuacja: `686` jako `arcane_choir` miało we wszystkich wariantach
+  `decay_s` 0,03–0,21 s przy progu ≥ 0,8, mimo tonal 0,99 i voiced 0,99.
+  16 obróbek EQ i **odwrócenie czasu** dały najwyżej 0,17 — werdykt stał.
+- Wniosek: `decay_s` mierzy, jak długo dźwięk wybrzmiewa po szczycie.
+  Ani filtr, ani EQ nie dodają czasu; sztucznego pogłosu nie robimy.
+- Zasada: gdy brakuje tylko `decay_s`/`sustain_ratio`, wybierz etykietę
+  bez tych wymagań, która mówi prawdę o scenie (`686` → `temple_bell`).
+  Reguła 38.
+
+## 2026-12-01 — „in the very first instant” musi stać na początku (b087)
+
+- Sytuacja: `694` jako `arrow_flight` potrzebowało `attack_s ≤ 0,1`;
+  trzy warianty miały szczyt na 54–74 % długości. EQ nie pomogło.
+  Dopiero prompt „loosed point-blank **in the very first instant**… all of
+  it inside the first half of the take” dał szczyt na 0,69 s, atak 0,02 s.
+- Wniosek: fraza o natychmiastowości działa, gdy jest **w pierwszym
+  zdaniu** i ma ograniczenie czasu („inside the first half”).
+- Zasada: w każdym prompcie z kontraktem na `attack_s` trzymaj ją
+  na początku. Reguła 37.
+
+## 2026-12-01 — Lokalny test flag to 3 z 9 flag audytu (b087)
+
+- Sytuacja: `688` przechodziło mój test (0 pkt, boomy/dull/harsh czyste),
+  a pełny audyt dał `cut_start_hard` — flaga liczona z pierwszej próbki.
+- Wniosek: `cut_start_hard`, `clip`, `too_quiet`, `tonal_sustained`,
+  `speech_like`, `mono_collapse` widać **tylko** w pełnym audycie.
+- Zasada: po ręcznym montażu dać fade-in/fade-out 8 ms i zawsze
+  potwierdzić `audit_samples_full.py` przed commitem.

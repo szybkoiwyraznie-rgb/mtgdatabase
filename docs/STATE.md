@@ -33,10 +33,10 @@ Czyste skrobanie, syczenie, stuknięcie czy szelest bez rozpoznawalnego
   analiza preferencji na przyszłe generacje. Katalog jest samodzielny
   (ścieżki względne, działa z rozpakowanej gałęzi na pulpicie); miniaturki
   z `C:\Users\Jacek PC\Desktop\MtG Fusion\img\<id>FOT.png`.
-- Katalog: `fabuły270926.csv` + `data/catalog.json` — **684 fabuły**
-  (ostatnia dostawa: `676`–`685`; wcześniej `645`–`655`, `635`–`644`, `625`–`634`, `400`–`425`, `618`–`624`).
+- Katalog: `fabuły270926.csv` + `data/catalog.json` — **695 fabuł**
+  (ostatnia dostawa: `686`–`696`; wcześniej `645`–`655`, `635`–`644`, `625`–`634`, `400`–`425`, `618`–`624`).
   ID = numeryczna część `Ilustracja` (`341DTK` → fabuła `341`).
-- Sample: **684 MP3** w `audio/samples/<id>.mp3`; **684 scenariusze**
+- Sample: **695 MP3** w `audio/samples/<id>.mp3`; **695 scenariuszy**
   — 100 % katalogu ma audio i scenariusz (do `b085` włącznie).
 - Ostatnia dostawa: **`b083`** (2026-11-14) — **11 nowych kart**: `655` Plummet
   (`beast_screech`), `654` Kessig Flamebreather (`mechanism_click`), `653`
@@ -68,74 +68,9 @@ Czyste skrobanie, syczenie, stuknięcie czy szelest bez rozpoznawalnego
   Wybór: 645 v3, 646 v1, 647 v3 (b083b), 648 v3, 649 v3, 650 v2 (b083b),
   651 v3, 652 v1, 653 v3, 654 v2, 655 v3 (trym) — LUFS −20,0 ± 0,3,
   0 over-ceiling, wszystkie 2,49–4,00 s.
-- **Dostawa `b084`** (2026-11-14) — **10 nowych kart**: `656`–`665`,
-  **10/10 trafionych, 0 flag, 0 par**, wszystkie 2,11–4,00 s.
-  Finalne długości: 656 2,11 s (v3 + EQ presence, *nie* surowy wariant —
-  patrz niżej), 657 3,39 (v2), 658 2,63 (v2), 659 4,00 (v2),
-  660 3,25 (v2 + EQ +5 dB presence / +6 dB góra), 661 2,90 (v1),
-  662 2,30 (v2), 663 3,99 (**b084b** v1), 664 3,40 (v1),
-  665 3,20 (**b084c** v5, piąta próba). Karty i dobrane archetypy:
-  `656` Grollub → `heavy_impact` (tępy łomot pałki o skórzasty grzbiet),
-  `657` Saltfield Recluse → `glass_shatter` (skorupa soli pęka pod kosturem),
-  `658` Memorial to Genius → `temple_bell` (jeden mosiężny ton sfery armilarnej),
-  `659` Gylwain → `folk_music` (**`music_allowed: true`**, lutnia + bębenek,
-  bo karta stawia trupa i spektakl w kadrze),
-  `660` Lambholt Harrier → `creature_roar` (warkot basiora pod palisadą),
-  `661` Arrow Storm → `arrow_flight` (trzask cięciw + szum przelotu),
-  `662` Loxodon Partisan → `horn_call` (zew wojenny z piersi olbrzyma),
-  `663` Temur Banner → `wind_gust` (sztandar łopocze na przełęczy),
-  `664` Frilled Sea Serpent → `water_splash` (potwór wynurza się z toni),
-  `665` Mirelurk Queen → `creature_roar` (gardłowy ryk w kolektorze).
-  **9 różnych archetypów na 10 kart** — świadomie omijano najgęstsze klastry
-  (`sword_clash` 24, `plate_clank` 23, `magic_shimmer` 16), bo dokładanie do
-  nich powiększa ryzyko par ≥ 0,95 i powtarzalności brzmienia.
-  Dwie karty z `creature_roar` rozdzielone rejestrem: `665` to ryk z klatki
-  piersiowej (niżej), `660` to warkot z piersi (niżej) — rozdzielone długością
-  i materiałem (665: kolektor, 660: wilk pod palisadą).
-  **Trzy rundy generacji, bo dwie karty nie chciały wejść:**
-  `b084` (30 gen) dało 8 kart na 0 pkt; `663` i `665` odpadły.
-  `b084b` (6 gen) — przepisane prompty: `663` weszło na 0 pkt (v1) po tym, jak
-  usunąłem z promptu nazwane „trzepnięcia skóry” (*sustain_ratio* 0,248 przy
-  progu 0,3 — plik był sekwencją pacnięć, nie ciągłym podmuchem); `665` nadal
-  2,5 pkt. `b084c` (5 gen) — `665` dostało nowy nagłówek („deep chest roar
-  through a flooded sewer tunnel”, bez „crab” i „brick”, które ciągnęły barwę
-  w chitynę i plusk) i **3 z 5 wariantów weszły na 0 pkt** (v1/v3/v5: voiced
-  0,74–0,79, `low_all` 0,60–0,97, centroid 170–252 Hz; w b084b było voiced
-  ≈0,10 i `low_all` ≈0,005). Wybrano v5 (najkrótszy z trafionych, 3,20 s).
-  **`660` wymagało EQ, bo kontrakt i audyt są sprzeczne:** `creature_roar`
-  chce `low_all ≥ 0,45`, a flaga `boomy`/`dull` pada przy centroid < 250 Hz.
-  Wszystkie 3 warianty leżały na 141–171 Hz. Po +5 dB w paśmie 500 Hz i
-  +6 dB półki powyżej 2 kHz centroid wchodzi na 251 Hz, flagi znikają,
-  werdykt zostaje 0 pkt (`voiced` 0,43). To jedyna karta w dostawie z EQ.
-- **Dostawa `b086`** (2026-12-01) — **10 nowych kart**: `676`–`685`,
-  **10/10 trafionych, 10/10 na 0,0 pkt**, 0 flag, 0 par, wszystkie 3,00 s.
-  Dziesięć różnych etykiet: `676` Tormenting Voice `undead_groan`,
-  `677` Seven Dwarves `anvil_strike`, `678` Keldon Halberdier
-  `volcanic_eruption`, `679` Jeskai Banner `wind_gust`, `680` Gravpack
-  Monoist `robot_servo`, `681` Riverguard's Reflexes `water_splash`,
-  `682` Flames of the Firebrand `war_machine`, `683` Fugitive Wizard
-  `heavy_footsteps`, `684` Pinecone Strike `heavy_impact`, `685` Taigam's
-  Scheming `fire_crackle`. Wszystkie pliki po 48 944 B, ale 30 różnych
-  hashy — sprawdzać `md5sum`, nie rozmiar. Dwie karty (`679`, `684`)
-  naprawiła zmiana etykiety, nie generacja (reguła 38).
-- **Dostawa paczki b086 na Google Drive** (2026-12-01):
-  `samples-b086-2026-12-01.zip` (791 920 B, 10 MP3 + `README.txt`)
-  ID pliku: `1Jt-9Vk7QbxeznZOBao8Ga9XEm7YwyzYu`
-  Link: https://drive.google.com/file/d/1Jt-9Vk7QbxeznZOBao8Ga9XEm7YwyzYu/view
-- **Dostawa `b085`** (2026-11-14) — **10 nowych kart**: `666`–`675`,
-  **10/10 trafionych, 10/10 na 0 pkt**, 0 flag, 0 par, 2,56–4,00 s.
-  Etykiety: `666` Undersea Invader `creature_roar`, `667` Gysahl Greens
-  `water_splash`, `668` Battle Hurda `beast_screech`, `669` Lightning Spear
-  `thunder_clap`, `670` Vaporkin `wing_flutter`, `671` Coordinated Maneuver
-  `mechanism_click`, `672` Malevolent Noble `chain_rattle`, `673` Hired Blade
-  `bone_snap`, `674` Mister Gutsy `robot_servo`, `675` Kozilek's Translator
-  `arcane_choir`. Cztery etykiety zmienione na uczciwe wobec materiału
-  (`667`, `671`, `675` oraz `674` po `lp2200`) — przy każdej przepisano też
-  `sample_scenario`. Ratunek bez kredytów: reguły 34–37.
-- **Dostawa paczki b085 na Google Drive** (2026-11-14):
-  `samples-b085-2026-11-14.zip` (695 790 B, 10 MP3 + `README.txt`)
-  ID pliku: `1_KpaJWJw8Oj3wFA-uldiDUBpKnY3oSNz`
-  Link: https://drive.google.com/file/d/1_KpaJWJw8Oj3wFA-uldiDUBpKnY3oSNz/view
+- **Dostawa `b084`** (2026-11-14) — **10 nowych kart** `656`–`665`,
+  **10/10 trafionych na 0 pkt**, 0 flag, 0 par; 41 generacji ≈ 1640 kr.
+  `665` weszło dopiero za 5. wariantem, `660` wymagało EQ (reguła 32).
 - **Dostawa paczki b084 na Google Drive** (2026-11-14):
   `samples-b084-2026-11-14.zip` (692 108 B, 10 MP3 + `README.txt`)
   ID pliku: `1fPb7Y9_jzUnBEWXBPnZzse00h2g08k8y`
@@ -617,9 +552,9 @@ jak wyżej, ale prompty idą przez `rewrite_archetype_prompts.py`
 
 ## Stan liczbowy
 
-- Katalog: **684 fabuły**, scenariusze **684** (100 %, 109 `generated`
-  + 575 `ready`), sample **684**.
-- Flagi: **57 plików** z flagą na 684 — po dostawie `b086` **bez zmian**
+- Katalog: **695 fabuł**, scenariusze **695** (100 %, 120 `generated`
+  + 575 `ready`), sample **695**.
+- Flagi: **57 plików** z flagą na 695 — po dostawie `b087` **bez zmian**
   (11 nowych kart weszło z 0 flag, dwie świadome flagi `650 harsh` i
   `655 long_trail_silence` zdjęto w `b083b`). Najczęstsze: `dull` 16,
   `harsh` 15, `boomy` 10, `tonal_sustained` 8, `long_trail_silence` 7,
@@ -628,15 +563,16 @@ jak wyżej, ale prompty idą przez `rewrite_archetype_prompts.py`
   (`4`, `12`, `23`, `98`, `115`, `219`, `269`, `311`, `361`, `406`,
   `417`, `618`, `655` — `655` ma 0,57 s treści przy 2,49 s pliku, bo to
   jeden wrzask i cisza; świadome). Źródło: `data/samples/audio-audit-latest.json`.
-- Archetypy: **11** nie trafionych, **62** prawdopodobnie, **240** trafionych
-  (313 z zadeklarowanym archetypem; `data/samples/archetype-match-latest.json`).
+- Archetypy: **11** nie trafionych, **62** prawdopodobnie, **251** trafionych
+  (324 z zadeklarowanym archetypem; `data/samples/archetype-match-latest.json`).
 - Budżet: **nowy klucz, 10 000 kredytów** (wgrany 2026-11-14 przez właściciela).
   Dostawa `b084` zużyła **41 generacji ≈ 1640 kr**: `b084` 30, `b084b` 6,
   `b084c` 5. Dostawa `b085` zużyła **57 generacji ≈ 2280 kr**: `b085` 30,
   `b085b` 27 — i **ani jednej generacji ratunkowej** (ratunek robiono
   obróbką, patrz reguła 34). Dostawa `b086` zużyła **36 generacji ≈ 1440 kr**
-  (30 + 6), też bez ani jednej rundy ratunkowej za kredyty.
-  Zostało **≈ 4640 kr**.
+  (30 + 6), też bez ani jednej rundy ratunkowej z kredytów.
+  Dostawa `b087` zużyła **36 generacji ≈ 1440 kr** (33 + 3).
+  Zostało **≈ 3200 kr**.
   **Klucz ma za mało uprawnień, żeby czytać subskrypcję:**
   ```
   HTTP 401 authentication_error / missing_permissions
@@ -975,6 +911,7 @@ Pełne opisy w `docs/archive/`. Skrót: `pary` = liczba par ≥ 0,90,
 |---|---|---|---|
 | b083 | 2026-11-14 | 11 nowych kart (645–655), **11/11 trafionych**, 0 flag, 0 par; 6 kart uratowanych testem krzyżowym archetypów (0 kr), 42 generacje ≈1680 kr → budżet 0 | ten plik |
 | b084 | 2026-11-14 | 10 nowych kart (656–665), **10/10 trafionych**, 0 flag, 0 par; 3 rundy (b084 30 gen, b084b 6, b084c 5) ≈1640 kr; 665 weszło dopiero za 5. wariantem, 660 wymagało EQ | ten plik |
+| b087 | 2026-12-01 | 11 nowych kart (686–696), **11/11 trafionych na 0 pkt**, 0 flag, 0 par; 36 gen ≈1440 kr; 686 i 687 po zmianie etykiety | ten plik |
 | b086 | 2026-12-01 | 10 nowych kart (676–685), **10/10 trafionych na 0 pkt**, 0 flag, 0 par; 36 gen ≈1440 kr, zero generacji ratunkowych; 679 i 684 weszły po zmianie etykiety | ten plik |
 | b085 | 2026-11-14 | 10 nowych kart (666–675), **10/10 trafionych, 10/10 na 0 pkt**, 0 flag, 0 par; 57 gen ≈2280 kr i **zero generacji ratunkowych** — ratunek obróbką (EQ + cięcie okna), 4 zmienione etykiety na uczciwe (667→water_splash, 671→mechanism_click, 675→arcane_choir) | ten plik |
 | b077 | 2026-10-14 | 10 nowych kart (369–398), 6/10 trafionych, 0 nowych par; 392→horn_call i 398→chain_rattle po audycie brzmienia | ten plik |
