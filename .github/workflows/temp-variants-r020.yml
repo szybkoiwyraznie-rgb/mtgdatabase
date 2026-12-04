@@ -1,4 +1,4 @@
-name: "TEMP b087 - 11 kart x 3"
+name: "TEMP b087bb - 1 karta x 3"
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 env:
   SCENARIOS: data/samples/scenarios.jsonl
   MANIFEST: data/samples/generated-manifest.jsonl
-  IDS: "686,687,688,689,690,691,692,693,694,695,696"
+  IDS: "694"
 
 jobs:
   variants:
@@ -22,13 +22,13 @@ jobs:
           fetch-depth: 0
           ref: arena/204cf1cc-mtgdatabase
 
-      - name: Guard — tylko commit z markerem [generate-b087]
+      - name: Guard — tylko commit z markerem [generate-b087b]
         id: guard
         run: |
-          if git log -1 --pretty=%B | grep -qF '[generate-b087]' && ! git log -1 --pretty=%B | grep -qF '[import-b087]'; then
+          if git log -1 --pretty=%B | grep -qF '[generate-b087b]' && ! git log -1 --pretty=%B | grep -qF '[import-b087b]'; then
             echo "run=1" >> "$GITHUB_OUTPUT"
           else
-            echo "brak markera [generate-b087] — nic nie generuję"
+            echo "brak markera [generate-b087b] — nic nie generuję"
           fi
 
       - uses: actions/setup-python@v5
@@ -51,8 +51,8 @@ jobs:
         env:
           ELEVENLABS: ${{ secrets.ELEVENLABS }}
         run: |
-          mkdir -p variants/b087
-          python - <<'PY2' 2>&1 | tee -a variants/b087/budget.log | tee /dev/stderr | grep '^ok=' >> "$GITHUB_OUTPUT"
+          mkdir -p variants/b087b
+          python - <<'PY2' 2>&1 | tee -a variants/b087b/budget.log | tee /dev/stderr | grep '^ok=' >> "$GITHUB_OUTPUT"
           import json, os, sys, urllib.request, urllib.error
           key = os.environ.get("ELEVENLABS") or ""
           if not key:
@@ -90,32 +90,32 @@ jobs:
           ELEVENLABS: ${{ secrets.ELEVENLABS }}
           ELEVENLABS_SOUNDGEN_ENDPOINT: ${{ secrets.ELEVENLABS_SOUNDGEN_ENDPOINT }}
         run: |
-          mkdir -p variants/b087
+          mkdir -p variants/b087b
           for v in 1 2 3; do
-            echo "=== wariant v$v ===" | tee -a variants/b087/generate.log
+            echo "=== wariant v$v ===" | tee -a variants/b087b/generate.log
             python scripts/elevenlabs_sample_scout.py \
               --scenarios "$SCENARIOS" --manifest "$MANIFEST" \
               --ids "$IDS" --force --retries 2 --prompt-influence 0.35 \
-              --out "variants/b087/v$v" 2>&1 | tee -a variants/b087/generate.log
+              --out "variants/b087b/v$v" 2>&1 | tee -a variants/b087b/generate.log
           done
 
       - name: Podsumowanie plików
         if: always() && steps.guard.outputs.run == '1'
         run: |
           echo "--- wygenerowane pliki ---"
-          find variants/b087 -name '*.mp3' 2>/dev/null | sort | while read f; do
+          find variants/b087b -name '*.mp3' 2>/dev/null | sort | while read f; do
             echo "$f $(stat -c%s "$f") B"
           done
           echo "--- razem ---"
-          find variants/b087 -name '*.mp3' 2>/dev/null | wc -l
+          find variants/b087b -name '*.mp3' 2>/dev/null | wc -l
 
       - name: Commit variants
         if: always() && steps.guard.outputs.run == '1'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f variants/b087 data/samples/generated-manifest.jsonl
+          git add -f variants/b087b data/samples/generated-manifest.jsonl
           if git diff --cached --quiet; then echo nic; else
-            git commit -m "b087: warianty (11 kart x 3) + log generacji [import-b087]"
+            git commit -m "b087b: warianty (11 kart x 3) + log generacji [import-b087b]"
             git push origin HEAD:arena/204cf1cc-mtgdatabase
           fi
