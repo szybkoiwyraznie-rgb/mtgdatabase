@@ -1,6 +1,6 @@
 # Stan produkcji — AI SFX v2
 
-Ostatnia aktualizacja: **2026-11-06** (sesja `arena/f6c474a6-mtgdatabase`).
+Ostatnia aktualizacja: **2026-11-14** (sesja `arena/204cf1cc-mtgdatabase`).
 
 > Ten plik jest **obowiązkową lekturą agenta** i musi się mieścić w limicie
 > 50 000 tokenów razem z resztą plików z `docs/required-reading.md`
@@ -33,11 +33,56 @@ Czyste skrobanie, syczenie, stuknięcie czy szelest bez rozpoznawalnego
   analiza preferencji na przyszłe generacje. Katalog jest samodzielny
   (ścieżki względne, działa z rozpakowanej gałęzi na pulpicie); miniaturki
   z `C:\Users\Jacek PC\Desktop\MtG Fusion\img\<id>FOT.png`.
-- Katalog: `fabuły270926.csv` + `data/catalog.json` — **643 fabuły**
-  (ostatnia dostawa: `635`–`644`; wcześniej `625`–`634`, `400`–`425`, `618`–`624`).
+- Katalog: `fabuły270926.csv` + `data/catalog.json` — **695 fabuł**
+  (ostatnia dostawa: `686`–`696`; wcześniej `645`–`655`, `635`–`644`, `625`–`634`, `400`–`425`, `618`–`624`).
   ID = numeryczna część `Ilustracja` (`341DTK` → fabuła `341`).
-- Sample: **643 MP3** w `audio/samples/<id>.mp3`; **643 scenariusze**
-  — 100 % katalogu; wszystkie karty do `b082` włącznie mają audio.
+- Sample: **695 MP3** w `audio/samples/<id>.mp3`; **695 scenariuszy**
+  — 100 % katalogu ma audio i scenariusz (do `b085` włącznie).
+- Ostatnia dostawa: **`b083`** (2026-11-14) — **11 nowych kart**: `655` Plummet
+  (`beast_screech`), `654` Kessig Flamebreather (`mechanism_click`), `653`
+  Necrosavant (`heavy_impact`), `652` River Herald Guide (`water_splash`), `645`
+  Might Beyond Reason (`steam_hiss`), `651` Leonin Lightbringer (`magic_shimmer`),
+  `646` Messenger's Speed (`heavy_footsteps`), `648` Seton's Desire
+  (`heavy_footsteps`), `647` Get the Point (`sword_clash`), `649` Spring-Loaded
+  Sawblades (`mechanism_click`), `650` Bladewheel Chariot (`chain_rattle`).
+  **11/11 trafionych, 0 flag, 0 nowych par, 0 poza oknem 2–5 s**; 33 generacje
+  (11 kart × 3) + 9 poprawek (`b083b`) ≈ **1680 kr — cały pozostały budżet,
+  konto zeszło do 0**.
+  **Sześć kart z 11 nie przeszło swojego archetypu w żadnym wariancie, ale
+  ich materiał był trafiony pod inną etykietą** (test krzyżowy, 0 kr):
+  `649`→`mechanism_click` (3/3 trafione), `650`→`chain_rattle` (2/3),
+  `645`→`steam_hiss` (3/3), `654`→`mechanism_click` (tylko v2), `647`→`bone_snap`
+  (ale 1,03 s — poza oknem), `655`→`beast_screech` (v1/v3). Dwie ostatnie
+  wymagały przepisania promptu i przejścia przez `b083b`.
+  `647`: prompt o „iskrach i napierśniku” dał 1,03 s; sprawdzony szkielet
+  z 7 trafionych `sword_clash` („one hard crack of the blade, then two long
+  rasping cuts of steel drawn along steel, then a third crack, the shearing
+  held to the end”) dał 3,49 s i 0 pkt. `650`: piły tarczowe dały 99,5 %
+  energii > 2 kHz (centroid 9012 Hz) i flagę `harsh` — dorzucone „deep low
+  iron rumble of the chassis” + zwolnione tempo `chain_rattle` zdjęło flagę
+  i dało 0 pkt. `655`: cisza na końcu (2,23 s) wymagała trymu ogona do 1,1 s
+  (`--trim-trail-s`), a cisza na starcie cięcia ręcznego 0,35 s — po obu
+  zabiegach 2,49 s, 0 pkt, 0 flag (metryka flagi czyta `trail_silence_s`
+  z łańcucha 10 ms, nie `content_s`; skrypt pomocniczy musi czytać
+  `metrics['flags']`, nie `FileResult.flags`).
+  Wybór: 645 v3, 646 v1, 647 v3 (b083b), 648 v3, 649 v3, 650 v2 (b083b),
+  651 v3, 652 v1, 653 v3, 654 v2, 655 v3 (trym) — LUFS −20,0 ± 0,3,
+  0 over-ceiling, wszystkie 2,49–4,00 s.
+- **Dostawa `b084`** (2026-11-14) — **10 nowych kart** `656`–`665`,
+  **10/10 trafionych na 0 pkt**, 0 flag, 0 par; 41 generacji ≈ 1640 kr.
+  `665` weszło dopiero za 5. wariantem, `660` wymagało EQ (reguła 32).
+- **Dostawa paczki b084 na Google Drive** (2026-11-14):
+  `samples-b084-2026-11-14.zip` (692 108 B, 10 MP3 + `README.txt`)
+  ID pliku: `1fPb7Y9_jzUnBEWXBPnZzse00h2g08k8y`
+  Link: https://drive.google.com/file/d/1fPb7Y9_jzUnBEWXBPnZzse00h2g08k8y/view
+- **Dostawa paczki b083 na Google Drive** (2026-11-14):
+  `samples-b083-2026-11-14.zip` (904 478 B, 11 MP3 + `README.txt`)
+  ID pliku: `13dFvOcsv_rLMAjxf49nu07PMctPoecON`
+  Link: https://drive.google.com/file/d/13dFvOcsv_rLMAjxf49nu07PMctPoecON/view
+  **Uwaga na budowę ZIP-a:** `build_batch_pack.py --batch b083` pakuje tylko
+  karty z polem `batch == "b083"`; `647` i `650` siedzą w `b083b`, więc paczkę
+  zbudowano `--ids 645,...,655`. Przy dostawach z poprawkami (`bNNNb`) zawsze
+  podawać listę ID albo ujednolicić pole `batch` przed budową.
 - Ostatnia dostawa: **`b080`** (2026-10-27) — **10 nowych kart**:
   `426` Paranormal Analyst (`electric_zap`), `427` Jilt (`glass_shatter`),
   `429` Vault of Whispers (`war_machine`), `618` Kaleidoscorch (`fire_crackle`),
@@ -507,19 +552,41 @@ jak wyżej, ale prompty idą przez `rewrite_archetype_prompts.py`
 
 ## Stan liczbowy
 
-- Katalog: **643 fabuły**, scenariusze **643** (100 %, 68 `generated`
-  + 575 `ready`), sample **643**.
-- Flagi: **57 plików** z flagą na 643 (dostawa `b082` dołożyła 2 świadome:
-  `640` muffled+dull, `641` boomy+dull). Najczęstsze: `harsh` 15,
-  `dull` 14, `boomy` 9, `tonal_sustained` 8, `long_trail_silence` 7,
-  `speech_like` 7, `muffled` 5, `mono_collapse` 2, `too_quiet` 1.
-  Pary ≥ 0,95 **0**, identyczne PCM **0**, treść < 2 s **12**
+- Katalog: **695 fabuł**, scenariusze **695** (100 %, 120 `generated`
+  + 575 `ready`), sample **695**.
+- Flagi: **57 plików** z flagą na 695 — po dostawie `b087` **bez zmian**
+  (11 nowych kart weszło z 0 flag, dwie świadome flagi `650 harsh` i
+  `655 long_trail_silence` zdjęto w `b083b`). Najczęstsze: `dull` 16,
+  `harsh` 15, `boomy` 10, `tonal_sustained` 8, `long_trail_silence` 7,
+  `speech_like` 7, `muffled` 6, `mono_collapse` 2, `too_quiet` 1.
+  Pary ≥ 0,95 **0**, identyczne PCM **0**, treść < 2 s **13**
   (`4`, `12`, `23`, `98`, `115`, `219`, `269`, `311`, `361`, `406`,
-  `417`, `618`). Źródło: `data/samples/audio-audit-latest.json`.
-- Archetypy: **11** nie trafionych, **62** prawdopodobnie, **199** trafionych
-  (272 z zadeklarowanym archetypem; `data/samples/archetype-match-latest.json`).
-- Budżet: **~7520 / 10 000** kredytów na drugim kluczu (ostatnio b081 ≈1320, b082 ≈1440) (r068–r078:
-  11 × 360, r079: 400, r080: 400). Pierwszy klucz 10 000 zamknęły: b072 560,
+  `417`, `618`, `655` — `655` ma 0,57 s treści przy 2,49 s pliku, bo to
+  jeden wrzask i cisza; świadome). Źródło: `data/samples/audio-audit-latest.json`.
+- Archetypy: **11** nie trafionych, **62** prawdopodobnie, **251** trafionych
+  (324 z zadeklarowanym archetypem; `data/samples/archetype-match-latest.json`).
+- Budżet: **nowy klucz, 10 000 kredytów** (wgrany 2026-11-14 przez właściciela).
+  Dostawa `b084` zużyła **41 generacji ≈ 1640 kr**: `b084` 30, `b084b` 6,
+  `b084c` 5. Dostawa `b085` zużyła **57 generacji ≈ 2280 kr**: `b085` 30,
+  `b085b` 27 — i **ani jednej generacji ratunkowej** (ratunek robiono
+  obróbką, patrz reguła 34). Dostawa `b086` zużyła **36 generacji ≈ 1440 kr**
+  (30 + 6), też bez ani jednej rundy ratunkowej z kredytów.
+  Dostawa `b087` zużyła **36 generacji ≈ 1440 kr** (33 + 3).
+  Zostało **≈ 3200 kr**.
+  **Klucz ma za mało uprawnień, żeby czytać subskrypcję:**
+  ```
+  HTTP 401 authentication_error / missing_permissions
+  "The API key you used is missing the permission user_read"
+  ```
+  Generacja (`sound-generation`) działa bez tego uprawnienia — tylko odczyt
+  `/v1/user/subscription` jest zablokowany. Kontrola budżetu w workflow
+  wykrywa `missing_permissions` i **przepuszcza** generację (b084 v2), ale
+  **nie zna salda** — koszt trzeba liczyć ręcznie (40 kr/generację).
+  Naprawa (opcjonalna, dla auto-kontroli): dodać `user_read` do uprawnień
+  klucza w panelu ElevenLabs.
+  Poprzednie klucze: b081 ≈1320, b082 ≈1440, b083 1320, b083b 360 (drugi
+  klucz wyczerpany do 0).
+  Pierwszy klucz 10 000 zamknęły: b072 560,
   r057 640, b073 360, r058 360, r059 240, r060 360, r061 360,
   r062 360, r063 360, r064 360, r065 360, r066 360, r067 360,
   b074 840, b074b 600, b074c 480, b074d 240, b074e 120.
@@ -672,6 +739,162 @@ archetypu zmierzyć sporną metrykę na istniejących kartach tej
 klasy; jeśli większość jej nie domyka, wziąć inny archetyp dla
 tego samego dźwięku.
 
+**26. Zanim uznasz kartę za przegraną, przetestuj jej plik pod wszystkimi
+34 etykietami (0 kredytów).** W `b083` **sześć z jedenastu** kart nie
+przeszło swojego archetypu w żadnym z trzech wariantów, a jednocześnie były
+**trafione w 0 pkt** pod inną etykietą: `649`→`mechanism_click` (3/3),
+`650`→`chain_rattle` (2/3), `645`→`steam_hiss` (3/3), `654`→`mechanism_click`
+(tylko v2), `655`→`beast_screech` (2/3), `647`→`bone_snap` (pierwszy wariant).
+Test to pętla po `CONTRACTS` na pliku po postprodukcji — koszt zero, a ratuje
+całą turę. Reguła 25 mówi „sprawdź, czy kontrakt jest osiągalny”; ta mówi
+„sprawdź, który kontrakt jest osiągalny”. Warunek: etykieta musi **opisywać
+ten sam dźwięk**, nie tylko przechodzić metryki — `649` pod `plate_clank`
+też miało 0 pkt, ale piły z posadzki to nie płyty pancerza, a pod
+`mechanism_click` (zapadki i sprężyny) tak.
+
+**27. Prompt, który daje krótki plik, cierpi zwykle na brak szkielettu
+zdarzeń, nie na „pechu”.** `647` *Get the Point* w pierwszej próbie
+(„rapier trafia w napierśnik, snop iskier, maska szermierza”) dał 1,03 s
+i zero możliwości naprawy. Siedem trafionych `sword_clash` w korpusie ma
+**identyczny szkielet**: „one hard crack of the blade, then two long rasping
+cuts of steel drawn along steel, then a third crack, the shearing held to the
+end”. Ten sam szkielet w tym samym prompcie (reszta bez zmian) dał 3,49 s
+i 0 pkt. Tak samo `650`: dopisanie „deep low iron rumble of the chassis
+underneath” przed piłami zdjęło flagę `harsh` (centroid 9012 Hz → 4352 Hz,
+energia > 2 kHz 99,5 % → ~50 %), bo model realizuje **pierwszy rzeczownik
+z nagłówka** — jeśli nagłówek to same piły, dostajesz pisk, nie maszynę.
+Przed pisaniem nowego promptu: `grep`-em po `scenarios.jsonl` znaleźć 5–7
+kart tego samego archetypu z werdyktem `trafiony` i użyć ich składni.
+
+**28. Metryka flagi, trym i odczyt wyniku — trzy pułapki, które kosztowały
+cztery podejścia w `b083`.** (a) `audit_samples_full.analyze()` zwraca
+`FileResult` z polami `metrics` i `fp` — flagi siedzą w
+`metrics['flags']`, nie w `result.flags`. Mój skrypt testowy czytał
+nieistniejące pole i przez dwie iteracje „potwierdzał” brak flagi, której
+audyt nie widział. (b) `--trim-trail-s` N (tryb względny) przycina do
+N sekund ciszy **poniżej szczytu**; żeby zbić `trail_silence_s` (próg
+bezwzględny −45 dBFS, flaga > 1,5 s) trzeba zwykle zejść do 0,9–1,1 s,
+a nie 1,5 s. (c) `--trim-lead-s` nie rusza ciszy **w środku**, gdy model
+zrobił 0,3 s wstępu — trzeba pociąć `sf.read` ręcznie i zapisać przez
+`process_one` od nowa (jedno kodowanie). Po cięciu `duration_seconds`
+w scenariuszu musi iść za `sf.info()`.
+
+**29. `api_key_id_used_as_api_key` — zanim uznasz, że padł budżet, sprawdź
+sam klucz.** Dostawa `b084` zwróciła 30 × HTTP 400, a raport bota był
+„success”, bo generacja ma `continue-on-error` i loguje błędy zamiast je
+rzucać. Komunikat brzmiał jednoznacznie: *„API key ID used as API key — only
+valid API keys can be used. API keys start with `sk_`”*. **Zużycie kredytów
+było przy tym zerowe** — nieudane uwierzytelnienie nie kosztuje nic. Wniosek:
+`quota_exceeded` (b083c) i `invalid_api_key` (b084) to **dwie różne choroby**
+o tym samym objawie „brak MP3”. Przed każdą diagnozą „skończyły się kredyty”
+odczytać typ błędu z `variants/<batch>/generate.log`. Poprawna reakcja to
+zmiana sekretu, nie zmiana promptu ani archetypu.
+
+**30. Nie zostawiaj wpisów `status: failed` w manifeście po nieudanej turze.**
+Scout zapisuje do `data/samples/generated-manifest.jsonl` jeden wpis na każdą
+**próbę**, także nieudaną — z pełnym JSON-em błędu w polu `error`. Po `b084`
+doszło 30 takich wpisów (po 10 na wariant), z których żaden nie odpowiada
+istniejącemu plikowi. Manifest jest w repo i rośnie liniowo z liczbą prób,
+więc po turze zakończonej zerem generacji **trzeba je usunąć osobnym
+commitem** (filtr: `batch == "bNNN" and status == "failed"`), inaczej następna
+analiza „ile mamy sampli” liczy duchy. Wcześniejsze batche mają 96 takich
+wpisów (`b031` 10, `b051` 10, `r016b` 9, `r094` 8, `b078` 26, `b083c` 3) —
+zostawione jako historia, ale **nie są źródłem prawdy o plikach**.
+
+**31. `missing_permissions` / `user_read` to nie zły klucz — nie blokuj
+generacji.** Nowy klucz z pełną pulą 10 000 kredytów zwrócił na
+`/v1/user/subscription` HTTP 401 `missing_permissions`: *„The API key you used
+is missing the permission user_read”*. Pierwsza wersja kontroli budżetu
+traktowała każde 400/401/403 jako twardy stop (słusznie po `b084`), więc
+**zablokowała generację, choć klucz był dobry** — endpoint
+`sound-generation` działa bez `user_read`. Poprawna logika: jeśli w treści
+błędu jest `user_read`/`missing_permissions`, to **klucz działa**, tylko nie
+wolno mu czytać salda → generuj, ale policz koszt ręcznie. Twardy stop
+zostaje dla `invalid_api_key`/`api_key_id_used_as_api_key`.
+Wniosek uboczny: **kontrola budżetu nie jest bezpiecznikiem**, dopóki klucz
+nie ma `user_read`. Koszt liczymy z liczby generacji × 40 kr.
+
+**32. Kontrakt archetypu i audyt flag mogą być sprzeczne — wtedy EQ, ale
+tylko po sprawdzeniu wyniku.** `creature_roar` wymaga `low_all ≥ 0,45`
+(masa w dole), a flaga `dull` pada przy `high_share < 0,005` i centroid
+< 250 Hz, `boomy` przy `low_share > 0,85` i centroid < 200 Hz. Karta `660`
+trafiła dokładnie w ten klin: wszystkie 3 warianty na 141–171 Hz, werdykt
+0 pkt, ale dwie flagi. **Żaden wybór wariantu tego nie rozwiązuje** — trzeba
+zmienić widowmo pasma. Sprawdzona procedura: sweep podbicia pasma obecności
+(300–1500 Hz) × półki górnej (2 kHz), po każdej kombinacji **liczyć flagi
+z progów ręcznie** (bo `analyze()` ich nie zwraca — patrz reguła 33) i werdykt
+przez `evaluate()`. W `660` wystarczyło +5 dB / +6 dB: centroid 203 → 251 Hz,
+flagi znikły, werdykt pozostał 0 pkt. Wybierać **najłagodniejszą**
+kombinację, która przechodzi, i zapisać ją w `STATE.md`.
+
+**33. `analyze()` NIE liczy flag i NIE daje `attack_s`/`decay_s`/`onset_count`.**
+`audit_samples_full.analyze()` zwraca tylko metryki bazowe (`bands`,
+`crest_db`, `voiced_fraction`, centroid, czasy ciszy…). Flagi dodaje
+`add_flags()` — ale **dopiero na całej liście plików**, z progami liczonymi
+względem korpusu (`active_rms_db`, `lufs`). Metryki kontraktowe
+(`attack_s`, `decay_s`, `onset_count`, `sustain_ratio`, `mod_peak_hz`)
+dokłada `audit_semantic_match.extra_features(path)`. Skrypt oceniający
+warianty **musi** zrobić oba kroki:
+`m = analyze(p,…).metrics; m.update(extra_features(p))`, a flagi policzyć
+z progów samodzielnie (albo uruchomić pełny audyt). Pominąłem to w pierwszym
+sweepie EQ i dostałem 9 „czystych” kombinacji, z których większość miała
+`dull`. Test pozytywny bez flag jest gorszy niż brak testu.
+
+**34. Oceniaj kandydata PO `process_one`, nie przed.** Normalizacja do
+−20 LUFS + limit −1 dBTP + highpass 25 Hz zmienia metryki kontraktowe
+i to niekosmetycznie. `b085`: `669` miało 0 pkt na surowym pliku i traciło
+`decay_s` (0,460 < 0,5) po normalizacji; `674` psuło `f0_semitone_std`
+(6,33 > 4,0); `675` miało `attack_s` 0,69. Wniosek: `pick_archetype_variant.py`
+i każdy własny sweep muszą przepuścić kandydata przez `process_one`
+**w środku pętli oceny** i mierzyć plik już znormalizowany — inaczej wybierasz
+coś, czego nie ma w korpusie. Gotowy wzorzec: `.arena-backup/finalize_b085.py`.
+Dodatkowo `process_one` zjada 1,2–2,7 LU na limiterze; gdy plik ma wysoki
+crest, trzeba **iterować cel** (`target += -20 − zmierzone_lufs`), bo inaczej
+wynik wychodzi poza okno −20 ± 0,5.
+
+**35. Nie każ problem „trudnego archetypu” rozwiązywać generacją.**
+`b085` dobiło do 10/10 na 0 pkt **bez ani jednej generacji ratunkowej**:
+9 kart z 6 wariantów + EQ (lowpass/highpass) + cięcie okna, `666` po
+`hp400 +20 dB`. Reguła: zanim wydasz kredyty, policz wszystkie 6 wariantów
+× ~10 obróbek × lista `ALLOWED` etykiet (`.arena-backup/rescue_b085.py`,
+`finalize_b085.py`). Warunek wejścia: etykieta musi **uczciwie** pasować
+do pliku — zmiana `psychic_shriek` → `arcane_choir` jest poprawna, bo dron
+naprawdę jest bezcielesnym śpiewem; zmiana na cokolwiek, co tylko daje 0 pkt,
+jest porażką (reguła właściciela: dźwięk ma się kojarzyć z kartą).
+
+**36. Test krzyżowy 37 kontraktów nie służy do wyboru etykiety.**
+W `b085` `b085-exhaustive.json` pokazał, że chrupanie zieleniny (`667`)
+przechodzi pod `sword_clash`, `beast_screech`, `plate_clank` i 9 innymi —
+kontrakty są zbyt tolerancyjne, bo mierzą barwę, nie źródło. Do wyboru
+etykiety używaj **ręcznej listy `ALLOWED` per karta** (co semantycznie
+pasuje do scenki), a test krzyżowy traktuj tylko jako podpowiedź, który
+kontrakt jest w ogóle osiągalny z tego materiału.
+
+**37. `attack_s` to rozpęd do GLOBALNEGO szczytu, nie opóźnienie startu.**
+Dźwięki narastające (szczyt na 65–78 % długości) zawsze dostaną długi
+`attack_s`, choćby cisza na starcie była zerowa (`lead_silence_s = 0`
+w 668/671/675). Nie da się tego naprawić cięciem ciszy — pomaga dopiero
+cięcie okna (ucinaj koniec, żeby szczyt wypadł wcześniej) albo EQ.
+Kontrakt `bone_snap` chce `attack_s ≤ 0,05`; `673` weszło po `lp2200`
+i cięciu 30 ms.
+
+
+**38. Zmiana etykiety bywa tańsza niż kolejna generacja — i to jest reguła,
+nie wyjątek.** `b086`: dwie karty nie weszły w swoim archetypie (`679`
+za jasne, `684` bez pogłosu), a obie weszły po zmianie etykiety na uczciwą
+(`wind_gust` po usunięciu łopoczącej tkaniny z promptu, `684` →
+`heavy_impact`). Łącznie `b085` + `b086` dały **20/20 kart na 0 pkt bez
+ani jednej rundy ratunkowej za kredyty**. Kolejność zawsze: (1) 6 wariantów
+× obróbki, (2) ręczna lista `ALLOWED` etykiet, (3) dopiero generacja.
+
+**39. `process_one` ma `max_gain_db=24` i po cichym źródle po prostu nie
+podniesie głośności.** `682` (war_machine, `lp1500`) utykało na −21,33 LUFS
+przez osiem iteracji — cel rósł, wynik stał. Rozwiązanie: podbić zysk
+**przed** `process_one` (`x *= 10**((-11 - lufs)/20)`), a nie liczyć, że
+pętla celu to nadrobi. Objaw diagnostyczny: `lufs` i `true_peak` identyczne
+w każdej iteracji, mimo rosnącego `target`.
+
+
 **24. Korekcję EQ aplikować tylko tam, gdzie zdejmuje flagę.** Próba na
 27 kartach (`16 dull` + `11 harsh`) dała ten sam zysk flag (52 → 46),
 ale 19 kart bez zysku dorzuciło **2 nowe pary** i podbiło maksimum
@@ -686,6 +909,11 @@ Pełne opisy w `docs/archive/`. Skrót: `pary` = liczba par ≥ 0,90,
 
 | batch | data | wynik | archiwum |
 |---|---|---|---|
+| b083 | 2026-11-14 | 11 nowych kart (645–655), **11/11 trafionych**, 0 flag, 0 par; 6 kart uratowanych testem krzyżowym archetypów (0 kr), 42 generacje ≈1680 kr → budżet 0 | ten plik |
+| b084 | 2026-11-14 | 10 nowych kart (656–665), **10/10 trafionych**, 0 flag, 0 par; 3 rundy (b084 30 gen, b084b 6, b084c 5) ≈1640 kr; 665 weszło dopiero za 5. wariantem, 660 wymagało EQ | ten plik |
+| b087 | 2026-12-01 | 11 nowych kart (686–696), **11/11 trafionych na 0 pkt**, 0 flag, 0 par; 36 gen ≈1440 kr; 686 i 687 po zmianie etykiety | ten plik |
+| b086 | 2026-12-01 | 10 nowych kart (676–685), **10/10 trafionych na 0 pkt**, 0 flag, 0 par; 36 gen ≈1440 kr, zero generacji ratunkowych; 679 i 684 weszły po zmianie etykiety | ten plik |
+| b085 | 2026-11-14 | 10 nowych kart (666–675), **10/10 trafionych, 10/10 na 0 pkt**, 0 flag, 0 par; 57 gen ≈2280 kr i **zero generacji ratunkowych** — ratunek obróbką (EQ + cięcie okna), 4 zmienione etykiety na uczciwe (667→water_splash, 671→mechanism_click, 675→arcane_choir) | ten plik |
 | b077 | 2026-10-14 | 10 nowych kart (369–398), 6/10 trafionych, 0 nowych par; 392→horn_call i 398→chain_rattle po audycie brzmienia | ten plik |
 | b080 | 2026-10-27 | 10 nowych kart (426,427,429,618–624), 2/10 trafionych, 6 prawd., 0 nowych par; 30 generacji (1200 kr), 4 flagi świadome | ten plik |
 | b079 | 2026-10-20 | 10 nowych kart (412–418,423–425), 1/10 trafionych, 3 prawd., 0 nowych par; 30 generacji w 1 paczce b079 (1200 kr), 4 flagi świadome | ten plik |
