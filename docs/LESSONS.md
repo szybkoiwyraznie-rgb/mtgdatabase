@@ -1464,3 +1464,14 @@ Ten plik zawiera krótkie, praktyczne lekcje wynikające z pracy agentów. Każd
   `speech_like`, `mono_collapse` widać **tylko** w pełnym audycie.
 - Zasada: po ręcznym montażu dać fade-in/fade-out 8 ms i zawsze
   potwierdzić `audit_samples_full.py` przed commitem.
+
+## 2026-11-14 — Nie dopasowuj etykiety do filtra, kiedy dźwięk jest obcy (b088)
+
+- Sytuacja: po trzech promptach `697` nadal nie spełniało kontraktu
+  `insect_swarm`; `703` (wilk) miało zbyt krótki zanik dla `creature_roar`.
+  Odsłuch i score wskazywały kompromis, nie czyste trafienie.
+- Wniosek: score=0 z niepasującego archetypu to fałszywy sukces.
+- Zasada: na życzenie właściciela zatrzymano generację i zachowano
+  najuczciwszy opis, jawnie oznaczając 5/10 niezerowych wyników. `697`
+  zostało `insect_swarm` mimo score 2,5; 701 wybrano v1 i skrócono do
+  2,0 s, co zachowało wodny plusk i usunęło długi ogon ciszy.

@@ -33,12 +33,12 @@ Czyste skrobanie, syczenie, stuknięcie czy szelest bez rozpoznawalnego
   analiza preferencji na przyszłe generacje. Katalog jest samodzielny
   (ścieżki względne, działa z rozpakowanej gałęzi na pulpicie); miniaturki
   z `C:\Users\Jacek PC\Desktop\MtG Fusion\img\<id>FOT.png`.
-- Katalog: `fabuły270926.csv` + `data/catalog.json` — **695 fabuł**
-  (ostatnia dostawa: `686`–`696`; wcześniej `645`–`655`, `635`–`644`, `625`–`634`, `400`–`425`, `618`–`624`).
+- Katalog: `fabuły270926.csv` + `data/catalog.json` — **705 fabuł**
+  (ostatnia dostawa: `697`–`706`; poprzednia: `686`–`696`; wcześniej `645`–`655`, `635`–`644`, `625`–`634`, `400`–`425`, `618`–`624`).
   ID = numeryczna część `Ilustracja` (`341DTK` → fabuła `341`).
-- Sample: **695 MP3** w `audio/samples/<id>.mp3`; **695 scenariuszy**
-  — 100 % katalogu ma audio i scenariusz (do `b085` włącznie).
-- Ostatnia dostawa: **`b083`** (2026-11-14) — **11 nowych kart**: `655` Plummet
+- Sample: **705 MP3** w `audio/samples/<id>.mp3`; **705 scenariuszy**
+  — 100 % katalogu ma audio i scenariusz (do `b088` włącznie).
+- **Dostawa `b083`** (2026-11-14) — **11 nowych kart**: `655` Plummet
   (`beast_screech`), `654` Kessig Flamebreather (`mechanism_click`), `653`
   Necrosavant (`heavy_impact`), `652` River Herald Guide (`water_splash`), `645`
   Might Beyond Reason (`steam_hiss`), `651` Leonin Lightbringer (`magic_shimmer`),
@@ -552,10 +552,10 @@ jak wyżej, ale prompty idą przez `rewrite_archetype_prompts.py`
 
 ## Stan liczbowy
 
-- Katalog: **695 fabuł**, scenariusze **695** (100 %, 120 `generated`
-  + 575 `ready`), sample **695**.
-- Flagi: **57 plików** z flagą na 695 — po dostawie `b087` **bez zmian**
-  (11 nowych kart weszło z 0 flag, dwie świadome flagi `650 harsh` i
+- Katalog: **705 fabuł**, scenariusze **705** (100 %, 130 `generated`
+  + 575 `ready`), sample **705**.
+- Flagi: **57 plików** z flagą na 705 — po dostawie `b088` **bez zmian**
+  (10 nowych kart bez flag, dwie świadome flagi `650 harsh` i
   `655 long_trail_silence` zdjęto w `b083b`). Najczęstsze: `dull` 16,
   `harsh` 15, `boomy` 10, `tonal_sustained` 8, `long_trail_silence` 7,
   `speech_like` 7, `muffled` 6, `mono_collapse` 2, `too_quiet` 1.
@@ -563,16 +563,18 @@ jak wyżej, ale prompty idą przez `rewrite_archetype_prompts.py`
   (`4`, `12`, `23`, `98`, `115`, `219`, `269`, `311`, `361`, `406`,
   `417`, `618`, `655` — `655` ma 0,57 s treści przy 2,49 s pliku, bo to
   jeden wrzask i cisza; świadome). Źródło: `data/samples/audio-audit-latest.json`.
-- Archetypy: **11** nie trafionych, **62** prawdopodobnie, **251** trafionych
-  (324 z zadeklarowanym archetypem; `data/samples/archetype-match-latest.json`).
+- Archetypy: **13** nie trafionych, **66** prawdopodobnie, **255** trafionych
+  (334 z zadeklarowanym archetypem; `data/samples/archetype-match-latest.json`).
+  `b088`: 5/10 na 0 pkt; 5/10 z kontraktnymi rozbieżnościami, jawnie zachowano
+  semantycznie uczciwe archetypy. Pełny audyt: 0 flag na nowych 10, 0 bliźniaków.
 - Budżet: **nowy klucz, 10 000 kredytów** (wgrany 2026-11-14 przez właściciela).
   Dostawa `b084` zużyła **41 generacji ≈ 1640 kr**: `b084` 30, `b084b` 6,
   `b084c` 5. Dostawa `b085` zużyła **57 generacji ≈ 2280 kr**: `b085` 30,
   `b085b` 27 — i **ani jednej generacji ratunkowej** (ratunek robiono
   obróbką, patrz reguła 34). Dostawa `b086` zużyła **36 generacji ≈ 1440 kr**
   (30 + 6), też bez ani jednej rundy ratunkowej z kredytów.
-  Dostawa `b087` zużyła **36 generacji ≈ 1440 kr** (33 + 3).
-  Zostało **≈ 3200 kr**.
+  `b087` zużyła 36 gen; `b088` 45 gen (30 + 9 + 6) ≈ **1800 kr**.
+  Pozostało około **1400 kr**.
   **Klucz ma za mało uprawnień, żeby czytać subskrypcję:**
   ```
   HTTP 401 authentication_error / missing_permissions
@@ -909,10 +911,11 @@ Pełne opisy w `docs/archive/`. Skrót: `pary` = liczba par ≥ 0,90,
 
 | batch | data | wynik | archiwum |
 |---|---|---|---|
-| b083 | 2026-11-14 | 11 nowych kart (645–655), **11/11 trafionych**, 0 flag, 0 par; 6 kart uratowanych testem krzyżowym archetypów (0 kr), 42 generacje ≈1680 kr → budżet 0 | ten plik |
-| b084 | 2026-11-14 | 10 nowych kart (656–665), **10/10 trafionych**, 0 flag, 0 par; 3 rundy (b084 30 gen, b084b 6, b084c 5) ≈1640 kr; 665 weszło dopiero za 5. wariantem, 660 wymagało EQ | ten plik |
-| b087 | 2026-12-01 | 11 nowych kart (686–696), **11/11 trafionych na 0 pkt**, 0 flag, 0 par; 36 gen ≈1440 kr; 686 i 687 po zmianie etykiety | ten plik |
-| b086 | 2026-12-01 | 10 nowych kart (676–685), **10/10 trafionych na 0 pkt**, 0 flag, 0 par; 36 gen ≈1440 kr, zero generacji ratunkowych; 679 i 684 weszły po zmianie etykiety | ten plik |
+| b088 | 2026-11-14 | 10 nowych kart (697–706), 5/10 na 0 pkt, 0 nowych flag, 0 par; 45 gen ≈1800 kr; 5 rozbieżności jawne; [ZIP](https://drive.google.com/file/d/1HHjy1V-W8FQfWpfFoM8DPMGk0dnvrG2a/view) | ten plik |
+| b083 | 2026-11-14 | 11 kart (645–655), 11/11 trafionych, 0 flag/par; 42 gen ≈1680 kr | ten plik |
+| b084 | 2026-11-14 | 10 kart (656–665), 10/10 trafionych, 0 flag/par; 41 gen ≈1640 kr | ten plik |
+| b087 | 2026-12-01 | 11 kart (686–696), 11/11 na 0 pkt, 0 flag/par; 36 gen ≈1440 kr | ten plik |
+| b086 | 2026-12-01 | 10 kart (676–685), 10/10 na 0 pkt, 0 flag/par; 36 gen ≈1440 kr | ten plik |
 | b085 | 2026-11-14 | 10 nowych kart (666–675), **10/10 trafionych, 10/10 na 0 pkt**, 0 flag, 0 par; 57 gen ≈2280 kr i **zero generacji ratunkowych** — ratunek obróbką (EQ + cięcie okna), 4 zmienione etykiety na uczciwe (667→water_splash, 671→mechanism_click, 675→arcane_choir) | ten plik |
 | b077 | 2026-10-14 | 10 nowych kart (369–398), 6/10 trafionych, 0 nowych par; 392→horn_call i 398→chain_rattle po audycie brzmienia | ten plik |
 | b080 | 2026-10-27 | 10 nowych kart (426,427,429,618–624), 2/10 trafionych, 6 prawd., 0 nowych par; 30 generacji (1200 kr), 4 flagi świadome | ten plik |
