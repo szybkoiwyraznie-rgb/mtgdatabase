@@ -1,0 +1,18 @@
+=== wariant v1 ===
+selected 3 scenario(s)
+OK 697: variants/b088b/v1/697.mp3 (48944 bytes)
+OK 703: variants/b088b/v1/703.mp3 (48944 bytes)
+OK 704: variants/b088b/v1/704.mp3 (48944 bytes)
+done: generated=3, skipped=0, failed=0
+=== wariant v2 ===
+selected 3 scenario(s)
+OK 697: variants/b088b/v2/697.mp3 (48944 bytes)
+OK 703: variants/b088b/v2/703.mp3 (48944 bytes)
+OK 704: variants/b088b/v2/704.mp3 (48944 bytes)
+done: generated=3, skipped=0, failed=0
+=== wariant v3 ===
+selected 3 scenario(s)
+OK 697: variants/b088b/v3/697.mp3 (48944 bytes)
+OK 703: variants/b088b/v3/703.mp3 (48944 bytes)
+OK 704: variants/b088b/v3/704.mp3 (48944 bytes)
+done: generated=3, skipped=0, failed=0
