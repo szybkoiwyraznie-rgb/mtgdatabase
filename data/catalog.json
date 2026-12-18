@@ -4864,6 +4864,76 @@
       "title": "Drowner of Truth",
       "story": "Nad zalanymi morską powodzią ruinami dżungli Tazeem z mętnej wody wyłania się potężny bezoki kolos z rodu Eldrazi. Biała kościana płyta zastępująca mu twarz oraz wijące się wokół pni macki zdradzają plugawy rodowód niszczycielskiego tytana Ulamoga. Stojąca na zatopionym ołtarzu arcykapłanka Ayli wita przybysza z nabożną czcią, rozpoznając w potworze i towarzyszących mu pomiotach wysłanników czczonego przez jej lud boga Mangeniego. Dla zindoktrynowanych Wiecznych Pielgrzymów pochłonięcie dawnego świata przez głębiny nie stanowi katastrofy, lecz długo wyczekiwane spełnienie prastarej przepowiedni.",
       "versions": []
+    },
+    {
+      "id": "706",
+      "art_id": "706BFZ",
+      "title": "Sandstone Bridge",
+      "story": "Wysoko ponad wyschniętym dnem pustynnego kanionu w Thunder Junction rozciąga się potężny, naturalny most wyżłobiony w złotym i rdzawym piaskowcu. Prastara skalna przeprawa łączy strome płaskowyże odległych mes, stanowiąc jedyny bezpieczny szlak nad nieprzebytymi rozpadlinami pogranicza. Na szczycie kamiennego łuku samotny strażnik w prochowcu zachowuje nieustanną czujność, wypatrując z góry bandytów przemierzających dolinę. Strategiczne wzniesienie zapewnia obrońcom doskonały przegląd całego wąwozu, dając im przewagę nad każdym wrogiem zbliżającym się spod palącego słońca.",
+      "versions": []
+    },
+    {
+      "id": "705",
+      "art_id": "705DTK",
+      "title": "Ultimate Price",
+      "story": "Na zamglonych tarasach pałacu nad rzeką Marang wężowa wezyrka Sidisi przygląda się z chłodnym spokojem skutkom swojej podstępnej trucizny. Klęczący na zimnym kamieniu wojownik z klanu Dromoki upuszcza bezsilnie swój miecz, gdy mroczny jad z każdą sekundą odbiera mu życiowe siły. W szeregach smoczego władcy Silumgara szybki zgon uchodzi za akt łaski, podczas gdy powolne konanie stanowi najokrutniejszą z kar wymierzanych nieostrożnym wrogom. Nieruchome spojrzenie czarodziejki przypieczętowuje ostateczną cenę, jaką na Tarkirze płacą śmiałkowie lekceważący dawnych władców klanu.",
+      "versions": []
+    },
+    {
+      "id": "704",
+      "art_id": "704ALA",
+      "title": "Sigiled Paladin",
+      "story": "Na białych kamiennych tarasach Dol Amroth rycerz w srebrzystej zbroi staje wyprostowany naprzeciw bezkresnych wód Zatoki Belfalas. Każda ze złotych pieczęci wybitych na jego napierśniku upamiętnia heroiczny czyn dokonany w obronie granic Gondoru przed cieniem ze wschodu. Dzierżący długi miecz wojownik nosi ciężar tych zaszczytnych odznaczeń z godnością, pamiętając o nierozerwalnej przysiędze wierności złożonej księciu Imrahilowi. W godzinie najcięższej próby samotny czempion rusza w bój jako pierwszy, gotów zapłacić najwyższą cenę za honor powierzonych mu sztandarów.",
+      "versions": []
+    },
+    {
+      "id": "703",
+      "art_id": "703M13",
+      "title": "Prey Upon",
+      "story": "W gęstych, spowitych wiecznym półmrokiem ostępach boru Somberwald doświadczony traper Paulin rozstawia ciężkie żelazne sidła na leśnym szlaku. Pochylony nad mechanizmem łowca skupia całą uwagę na świetle własnej latarni, nie dostrzegając cienia bezszelestnie opuszczającego zarośla za jego plecami. Spomiędzy sędziwych pni Kessig wyłania się potężny wilkołak o jarzących się ślepiach, gotowy w jednej chwili zamienić myśliwego w bezbronną zwierzynę. Surowe realia Innistradu sprawiają, że w tym pradawnym borze niewielu łowców potworów dożywa późnej starości.",
+      "versions": []
+    },
+    {
+      "id": "702",
+      "art_id": "702DKA",
+      "title": "Russet Wolves",
+      "story": "Przed kutą z czarnego żelaza bramą Zamku Voldaren w Stensii para potężnych rdzawych wilków strzeże granicy arystokratycznych włości. Wyhodowane przez stulecia na rozkaz Olivii Voldaren drapieżniki reagują dziką wrogością na samą woń nadciągających z dolin ghuli. Ich ciemnoczerwone futro lśni w ciepłym blasku latarni, gdy zwierzęta z obnażonymi kłami patrolują kamienny podjazd spowity górską mgłą. Dzięki bezwzględnej czujności tych wiernych strażników mroczne ziemie rodu pozostają wolne od plagi nieumarłych włóczących się po lasach Innistradu.",
+      "versions": []
+    },
+    {
+      "id": "701",
+      "art_id": "701M15",
+      "title": "Hydrosurge",
+      "story": "Nad bystrymi nurtami rzeki w pobliżu Fountainport przebiegła wydra z cechu zaklinaczy wody powstrzymuje natarcie pancernego borsuka. Z wyciągniętej łapy hydromanty Drunvalusa wystrzeliwuje z hukiem potężny strumień krystalicznej wody, uderzając prosto w drewnianą tarczę napastnika. Przemoczony i zbity z nóg wojownik opuszcza ciężki oręż, tracąc cały impet szarży pod naporem żywiołu Doliny. Wydrzy czarodziej z bezczelnym uśmiechem poprawia skórzany pas, udowadniając, że rzeka zawsze sprzyja swym najbardziej pomysłowym mieszkańcom.",
+      "versions": []
+    },
+    {
+      "id": "700",
+      "art_id": "700MBS",
+      "title": "Quicksilver Geyser",
+      "story": "Na lustrzanym wybrzeżu Morza Żywego Srebra planeswalker Tezzeret z chłodną kalkulacją zastawia pułapkę na ścigający go oddział biomechanicznych zwiadowców. Jednym gestem swego prawego ramienia ze stopu eterium arcymag budzi uśpione pod chromową skorupą ciśnienie płynnego metalu. Z gładkiej tafli rtęci wystrzeliwuje w niebo kolosalny gejzer żywego srebra, bez trudu odrywając od podłoża dwa ciężkie konstrukty z białej porcelany i żelaza. Choć sługi najeźdźców wykazują fanatyczny upór na każdym kroku wojny o Mirrodin, ślepa zawziętość okazuje się bezradna wobec precyzyjnego umysłu mistrza mechaniki.",
+      "versions": []
+    },
+    {
+      "id": "699",
+      "art_id": "699WWK",
+      "title": "Surrakar Banisher",
+      "story": "W spowitych gęstym oparem wapiennych moczarach Guum Wilds na subkontynencie Bala Ged zgarbiony surrakar strzeże dostępu do swojego terytorium. Gadzia bestia o szarej skórze i potężnych kłach błyskawicznie reaguje na obecność nieproszonych wędrowców naruszających granice jej bagien. Z błoniastej dłoni wygnańca wytryskuje błękitny impuls wodnej magii, który bezceremonialnie odpycha zmęczonego tropiciela z dala od zalanych ruin. Dla dzikich mieszkańców Bala Ged porządek terytorialny pozostaje prostą regułą przetrwania: wszystko, czego surrakar nie chce w pobliżu, zostaje natychmiast usunięte poza obręb jego wód.",
+      "versions": []
+    },
+    {
+      "id": "698",
+      "art_id": "698AFR",
+      "title": "Circle of the Moon Druid",
+      "story": "W najgłębszych, nietkniętych przez cywilizację ostępach Wysokiego Lasu półelfi druid z Kręgu Księżyca czuwa przy starożytnym kręgu menhirów. Odziany w skórę i korę strażnik opiera dłoń o wykuty w granicie znak księżyca, czerpiąc moc ze świetlistego blasku bogini Selûne. W blasku pełni z nocnej mgły za plecami zakonnika wyłania się potężny duchowy zarys niedźwiedzia, gotowy w jednej chwili zastąpić ludzką postać pierwotną bestią. Zaprawieni w walce obrońcy puszcz Faerûnu strzegą równowagi natury z bezwzględną zaciekłością, karząc każdego intruza naruszającego święte gaje Silvanusa.",
+      "versions": []
+    },
+    {
+      "id": "697",
+      "art_id": "697BLB",
+      "title": "Huskburster Swarm",
+      "story": "Gdy nad urokliwą Doliną gromadzą się ciężkie, jesienne chmury, ziemia wokół małych osad pęka pod naporem przebudzonej Bestii Nieszczęść. Z pustych, porzuconych w runie leśnym chitynowych wylinek wystrzeliwuje w niebo kolosalny rój owadów, splatający się w gigantyczną sylwetkę rogatej szarańczy. Złowieszczy żywiołak żywi się echem minionych klęsk i rozkładu, rosnąc w siłę wraz z każdą ofiarą spoczywającą pod ściółką puszczy. Stojący na mostku mysi strażnik zamiera w cieniu nadciągającej plagi, świadomy, że pojedyncze ukłucie roju potrafi obrócić w nicość najdzielniejszych obrońców Doliny.",
+      "versions": []
     }
   ]
 }
